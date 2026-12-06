@@ -171,8 +171,9 @@ export const ToolsDirectory: React.FC<Props> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredTools.map((tool) => {
               const isFav = favorites.includes(tool.id);
+              const toolTitle = isSo ? tool.nameSo : tool.nameEn;
               return (
-                <div
+                <article
                   key={tool.id}
                   onClick={() => onOpenTool(tool)}
                   className="group relative p-4 sm:p-5 bg-white border border-slate-200 rounded-lg hover:border-[#1E88E5] hover:shadow-xs transition-all cursor-pointer flex flex-col justify-between"
@@ -191,6 +192,7 @@ export const ToolsDirectory: React.FC<Props> = ({
                         <button
                           type="button"
                           onClick={(e) => onToggleFavorite(tool.id, e)}
+                          aria-label={isFav ? (isSo ? `Ka saar ${toolTitle}` : `Remove ${toolTitle} from favorites`) : (isSo ? `Ku dar ${toolTitle}` : `Favorite ${toolTitle}`)}
                           className={`p-1 rounded hover:bg-slate-100 transition-colors ${
                             isFav ? 'text-amber-500' : 'text-slate-300 hover:text-slate-500'
                           }`}
@@ -202,7 +204,21 @@ export const ToolsDirectory: React.FC<Props> = ({
                     </div>
 
                     <h3 className="text-sm font-bold text-[#0A2342] group-hover:text-[#1E88E5] transition-colors line-clamp-1">
-                      {isSo ? tool.nameSo : tool.nameEn}
+                      <a
+                        href={`?tool=${tool.id}`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onOpenTool(tool);
+                          } else {
+                            e.stopPropagation();
+                          }
+                        }}
+                        className="focus:outline-none"
+                      >
+                        {toolTitle}
+                      </a>
                     </h3>
 
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
@@ -221,7 +237,7 @@ export const ToolsDirectory: React.FC<Props> = ({
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </span>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>

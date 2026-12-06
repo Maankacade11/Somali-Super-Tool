@@ -42,10 +42,18 @@ export const CategoriesSection: React.FC<Props> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {categories.map((cat) => {
             const count = toolCounts[cat.id] || 0;
+            const catLabel = isSo ? cat.labelSo : cat.labelEn;
             return (
-              <button
+              <a
                 key={cat.id}
-                onClick={() => onSelectCategory(cat.id)}
+                href={`?category=${cat.id}#tools`}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    onSelectCategory(cat.id);
+                  }
+                }}
+                aria-label={`${catLabel} (${count} ${isSo ? 'qalab' : 'tools'})`}
                 className="text-left p-5 bg-white border border-slate-200 rounded-lg hover:border-[#1E88E5] hover:shadow-xs transition-all group flex flex-col justify-between"
               >
                 <div>
@@ -59,7 +67,7 @@ export const CategoriesSection: React.FC<Props> = ({
                   </div>
 
                   <h3 className="text-base font-bold text-[#0A2342] group-hover:text-[#1E88E5] transition-colors">
-                    {isSo ? cat.labelSo : cat.labelEn}
+                    {catLabel}
                   </h3>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                     {isSo ? cat.descriptionSo : cat.descriptionEn}
@@ -70,7 +78,7 @@ export const CategoriesSection: React.FC<Props> = ({
                   <span>{isSo ? 'Eeg qalabka' : 'View tools'}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
-              </button>
+              </a>
             );
           })}
         </div>
