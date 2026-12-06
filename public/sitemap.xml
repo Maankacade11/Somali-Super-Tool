@@ -1,15 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- Homepage -->
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Homepage (Somali & Default) -->
   <url>
     <loc>https://somali-super-tool.vercel.app/</loc>
     <xhtml:link rel="alternate" hreflang="so" href="https://somali-super-tool.vercel.app/?lang=so" />
     <xhtml:link rel="alternate" hreflang="en" href="https://somali-super-tool.vercel.app/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://somali-super-tool.vercel.app/" />
+    <image:image>
+      <image:loc>https://somali-super-tool.vercel.app/og-image.png</image:loc>
+      <image:title>Somali Super Toolkit — Dhammaan qalabkaaga, hal meel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://somali-super-tool.vercel.app/icon-512.png</image:loc>
+      <image:title>Somali Super Toolkit Logo</image:title>
+    </image:image>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <!-- Homepage (English) -->
+  <url>
+    <loc>https://somali-super-tool.vercel.app/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="so" href="https://somali-super-tool.vercel.app/?lang=so" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://somali-super-tool.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somali-super-tool.vercel.app/" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 
   <!-- Categories -->

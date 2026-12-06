@@ -231,7 +231,19 @@ export const OwnerAnalyticsModal: React.FC<Props> = ({
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      if (!msg.includes('popup-closed-by-user')) {
+      if (msg.includes('popup-blocked')) {
+        setAuthError(
+          isSo
+            ? 'Browser-kaaga ayaa xiray daaqadda (Popup). Fadlan oggolow popups-ka si aad Google ugu soo gasho.'
+            : 'Your browser blocked the sign-in popup. Please allow popups and try again.'
+        );
+      } else if (msg.includes('unauthorized-domain')) {
+        setAuthError(
+          isSo
+            ? 'Domain-kan weli laguma darin Firebase Authorized Domains.'
+            : 'This domain is not yet listed in Firebase Authorized Domains.'
+        );
+      } else if (!msg.includes('popup-closed-by-user')) {
         setAuthError(
           isSo
             ? 'Gelitaanka Google waa la joojiyay ama cilad ayaa dhacday.'

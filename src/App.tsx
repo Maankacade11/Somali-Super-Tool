@@ -114,33 +114,27 @@ export default function App() {
 
     void visitorTracker.init(language);
 
-    const checkStealthRoute = () => {
-      const hash = window.location.hash;
+    const checkUrlScroll = () => {
       const params = new URLSearchParams(window.location.search);
-      if (hash === '#owner-analytics' || params.get('owner') === '1') {
-        setOwnerAnalyticsOpen(true);
-      }
       if (params.get('category') || params.get('q')) {
         const el = document.getElementById('tools');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     };
-    checkStealthRoute();
+    checkUrlScroll();
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key.toLowerCase() === 'l' || e.key.toLowerCase() === 'a')) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
         e.preventDefault();
         setOwnerAnalyticsOpen((prev) => !prev);
       }
     };
 
-    window.addEventListener('hashchange', checkStealthRoute);
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       unsubscribe();
       visitorTracker.destroy();
-      window.removeEventListener('hashchange', checkStealthRoute);
       window.removeEventListener('keydown', handleKeyDown);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -241,6 +235,15 @@ export default function App() {
     void visitorTracker.trackToolOpen(tool.id);
   };
 
+  const handleSearchChange = (value: string) => {
+    if (value.trim().toLowerCase() === '/xogta') {
+      setSearchQuery('');
+      setOwnerAnalyticsOpen(true);
+      return;
+    }
+    setSearchQuery(value);
+  };
+
   // Compute tool count per category
   const toolCounts = CATEGORIES.reduce((acc, cat) => {
     acc[cat.id] = TOOLS.filter((t) => t.category === cat.id).length;
@@ -260,7 +263,7 @@ export default function App() {
           onLanguageChange={handleLanguageChange}
           onOpenSettings={() => setSettingsOpen(true)}
           searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
+          onSearchChange={handleSearchChange}
           onOpenOwnerAnalytics={() => setOwnerAnalyticsOpen(true)}
           isOwnerAuthenticated={isOwnerAuthenticated}
         />
@@ -288,7 +291,7 @@ export default function App() {
             selectedCategory={selectedCategory}
             onCategoryChange={setSelectedCategory}
             searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
+            onSearchChange={handleSearchChange}
             onOpenTool={handleOpenTool}
             favorites={favorites}
             onToggleFavorite={toggleFavorite}

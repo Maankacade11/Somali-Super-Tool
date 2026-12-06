@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Language } from '../types';
 import { Logo } from './Logo';
 import { Search, Settings, Globe, Menu, X, Activity } from 'lucide-react';
@@ -13,6 +13,9 @@ interface Props {
   isOwnerAuthenticated: boolean;
 }
 
+const STEALTH_MENU_COMMAND = '/xogta';
+const SETTINGS_HOLD_MS = 1200;
+
 export const Header: React.FC<Props> = ({
   language,
   onLanguageChange,
@@ -24,23 +27,47 @@ export const Header: React.FC<Props> = ({
 }) => {
   const isSo = language === 'so';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const logoTapRef = useRef<number[]>([]);
+  const holdTimerRef = useRef<number | null>(null);
+  const longPressTriggeredRef = useRef(false);
+
+  const clearHoldTimer = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => clearHoldTimer();
+  }, []);
+
+  const handleSettingsPointerDown = () => {
+    clearHoldTimer();
+    longPressTriggeredRef.current = false;
+    holdTimerRef.current = window.setTimeout(() => {
+      longPressTriggeredRef.current = true;
+      setMobileMenuOpen(false);
+      onOpenOwnerAnalytics();
+    }, SETTINGS_HOLD_MS);
+  };
+
+  const handleSettingsClick = () => {
+    if (longPressTriggeredRef.current) {
+      longPressTriggeredRef.current = false;
+      return;
+    }
+    onOpenSettings();
+  };
 
   const toggleLanguage = () => {
     onLanguageChange(isSo ? 'en' : 'so');
   };
 
-  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const now = Date.now();
-    const recent = logoTapRef.current.filter((t) => now - t < 2500);
-    recent.push(now);
-    logoTapRef.current = recent;
-
-    if (recent.length >= 5) {
-      e.preventDefault();
-      logoTapRef.current = [];
-      onOpenOwnerAnalytics();
+  const handleSearchInput = (value: string) => {
+    if (value.trim().toLowerCase() === STEALTH_MENU_COMMAND) {
+      setMobileMenuOpen(false);
     }
+    onSearchChange(value);
   };
 
   const navLinks = [
@@ -54,11 +81,10 @@ export const Header: React.FC<Props> = ({
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
-          {/* Zone 1: Brand Wordmark (supports discreet 5-tap owner trigger) */}
+          {/* Zone 1: Brand Wordmark */}
           <a
             href="#home"
-            onClick={handleBrandClick}
-            className="flex items-center gap-2.5 text-[#0A2342] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E88E5] rounded select-none"
+            className="flex items-center gap-2.5 text-[#0A2342] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E88E5] rounded"
           >
             <Logo size={26} className="w-6.5 h-6.5 shrink-0" />
             <span className="font-bold text-base sm:text-lg tracking-tight">
@@ -87,13 +113,15 @@ export const Header: React.FC<Props> = ({
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
+                onChange={(e) => handleSearchInput(e.target.value)}
                 placeholder={isSo ? 'Raadi qalab...' : 'Search tools...'}
+                aria-label={isSo ? 'Raadi qalab' : 'Search tools'}
                 className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:outline-none focus:border-[#1E88E5] focus:ring-1 focus:ring-[#1E88E5] transition-colors"
               />
               {searchQuery && (
                 <button
                   onClick={() => onSearchChange('')}
+                  aria-label={isSo ? 'Nadiifi raadinta' : 'Clear search'}
                   className="absolute right-2 top-2 text-xs text-slate-400 hover:text-slate-600"
                 >
                   ✕
@@ -111,12 +139,13 @@ export const Header: React.FC<Props> = ({
               <span>{isSo ? 'English' : 'Soomaali'}</span>
             </button>
 
-            {/* Owner-only quick menu button (never rendered for public visitors) */}
+            {/* Menu-only button rendered EXCLUSIVELY when verified owner is authenticated */}
             {isOwnerAuthenticated && (
               <button
                 onClick={onOpenOwnerAnalytics}
                 className="p-1.5 text-[#1E88E5] hover:text-[#0A2342] hover:bg-[#E3F2FD] rounded-md border border-[#1E88E5]/40 transition-colors relative"
                 title={isSo ? 'Xogta Booqdayaasha (Live)' : 'Live Visitor Analytics'}
+                aria-label={isSo ? 'Xogta Booqdayaasha' : 'Visitor Analytics'}
               >
                 <Activity className="w-4 h-4" />
                 <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500" />
@@ -125,9 +154,14 @@ export const Header: React.FC<Props> = ({
 
             {/* Settings button */}
             <button
-              onClick={onOpenSettings}
-              className="p-1.5 text-slate-500 hover:text-[#0A2342] hover:bg-slate-100 rounded-md border border-slate-200 transition-colors"
+              onPointerDown={handleSettingsPointerDown}
+              onPointerUp={clearHoldTimer}
+              onPointerLeave={clearHoldTimer}
+              onPointerCancel={clearHoldTimer}
+              onClick={handleSettingsClick}
+              className="p-1.5 text-slate-500 hover:text-[#0A2342] hover:bg-slate-100 rounded-md border border-slate-200 transition-colors select-none"
               title={isSo ? 'Hagaajinta' : 'Settings'}
+              aria-label={isSo ? 'Hagaajinta' : 'Settings'}
             >
               <Settings className="w-4 h-4" />
             </button>
@@ -150,8 +184,9 @@ export const Header: React.FC<Props> = ({
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
+              onChange={(e) => handleSearchInput(e.target.value)}
               placeholder={isSo ? 'Raadi qalabka...' : 'Search tools...'}
+              aria-label={isSo ? 'Raadi qalabka' : 'Search tools'}
               className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:outline-none focus:border-[#1E88E5]"
             />
           </div>

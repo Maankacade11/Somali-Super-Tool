@@ -1,5 +1,8 @@
 import { Category, Language, Tool } from '../types';
 
+const DEFAULT_KEYWORDS =
+  'Somali Super Toolkit, Somali Super Tool, Qalabka Soomaalida, Qalab Bilaash ah, Xisaabiyaha Sakada, Zakat Calculator Somali, Xisaabiyaha GPA, Somali Currency Converter, USD to SOS, EVC Plus USSD Builder, Invoice Generator Somali, CV Builder Somali, Jadwalka Salaadaha Soomaaliya, Hijri Date Converter, Maahmaahyada Soomaaliyeed, Somali Tech Glossary, Tasbeeh Counter, Dhaxalka Islaamka';
+
 function setMetaContent(selector: string, content: string) {
   const el = document.querySelector(selector);
   if (el) {
@@ -56,6 +59,12 @@ export function updateSeoMeta({
   let title: string;
   let description: string;
   let canonicalUrl = homeUrl;
+  let soAlternateUrl = `${homeUrl}?lang=so`;
+  let enAlternateUrl = `${homeUrl}?lang=en`;
+  let xDefaultUrl = homeUrl;
+  let keywords = DEFAULT_KEYWORDS;
+  let robotsDirective =
+    'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   if (activeTool) {
     const toolName = isSo ? activeTool.nameSo : activeTool.nameEn;
@@ -72,7 +81,12 @@ export function updateSeoMeta({
     description = `${toolDesc} ${
       isSo ? 'Bilaash, fudud, kuna shaqeeya offline.' : 'Free, fast, and works offline.'
     }`;
-    canonicalUrl = `${homeUrl}?tool=${encodeURIComponent(activeTool.id)}`;
+    const encodedId = encodeURIComponent(activeTool.id);
+    canonicalUrl = `${homeUrl}?tool=${encodedId}`;
+    soAlternateUrl = `${homeUrl}?tool=${encodedId}&lang=so`;
+    enAlternateUrl = `${homeUrl}?tool=${encodedId}&lang=en`;
+    xDefaultUrl = canonicalUrl;
+    keywords = [...activeTool.tagsSo, ...activeTool.tagsEn, 'Somali Super Toolkit'].join(', ');
 
     upsertDynamicJsonLd({
       '@context': 'https://schema.org',
@@ -108,7 +122,7 @@ export function updateSeoMeta({
           url: canonicalUrl,
           description: toolDesc,
           inLanguage: ['so', 'en'],
-          keywords: [...activeTool.tagsSo, ...activeTool.tagsEn].join(', '),
+          keywords,
           offers: {
             '@type': 'Offer',
             price: '0',
@@ -124,7 +138,12 @@ export function updateSeoMeta({
     description = `${catDesc} ${
       isSo ? 'Qalab bilaash ah oo u furan qof kasta.' : 'Free tools accessible to everyone.'
     }`;
-    canonicalUrl = `${homeUrl}?category=${encodeURIComponent(activeCategory.id)}`;
+    const encodedCat = encodeURIComponent(activeCategory.id);
+    canonicalUrl = `${homeUrl}?category=${encodedCat}`;
+    soAlternateUrl = `${homeUrl}?category=${encodedCat}&lang=so`;
+    enAlternateUrl = `${homeUrl}?category=${encodedCat}&lang=en`;
+    xDefaultUrl = canonicalUrl;
+    keywords = `${catLabel}, ${activeCategory.labelSo}, ${activeCategory.labelEn}, ${DEFAULT_KEYWORDS}`;
 
     upsertDynamicJsonLd({
       '@context': 'https://schema.org',
@@ -153,6 +172,7 @@ export function updateSeoMeta({
       ? `Natiijooyinka raadinta qalabka "${cleanQ}" ee Somali Super Toolkit.`
       : `Search results for "${cleanQ}" on Somali Super Toolkit.`;
     canonicalUrl = homeUrl;
+    robotsDirective = 'noindex, follow';
     upsertDynamicJsonLd(null);
   } else {
     title = isSo
@@ -166,10 +186,18 @@ export function updateSeoMeta({
 
   document.title = title;
   setMetaContent('meta[name="description"]', description);
+  setMetaContent('meta[name="keywords"]', keywords);
+  setMetaContent('meta[name="robots"]', robotsDirective);
+  setMetaContent('meta[property="og:locale"]', isSo ? 'so_SO' : 'en_US');
+  setMetaContent('meta[property="og:locale:alternate"]', isSo ? 'en_US' : 'so_SO');
   setMetaContent('meta[property="og:title"]', title);
   setMetaContent('meta[property="og:description"]', description);
   setMetaContent('meta[property="og:url"]', canonicalUrl);
   setMetaContent('meta[name="twitter:title"]', title);
   setMetaContent('meta[name="twitter:description"]', description);
+  setMetaContent('meta[name="twitter:url"]', canonicalUrl);
   setLinkHref('link[rel="canonical"]', canonicalUrl);
+  setLinkHref('link[rel="alternate"][hreflang="so"]', soAlternateUrl);
+  setLinkHref('link[rel="alternate"][hreflang="en"]', enAlternateUrl);
+  setLinkHref('link[rel="alternate"][hreflang="x-default"]', xDefaultUrl);
 }

@@ -128,11 +128,9 @@ export const AboutSection: React.FC<Props> = ({ language }) => {
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-4 pb-4 text-xs text-slate-600 leading-relaxed">
-                      {isSo ? item.aSo : item.aEn}
-                    </div>
-                  )}
+                  <div className={isOpen ? 'px-4 pb-4 text-xs text-slate-600 leading-relaxed' : 'hidden'}>
+                    {isSo ? item.aSo : item.aEn}
+                  </div>
                 </div>
               );
             })}
