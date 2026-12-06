@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Language } from '../types';
 import { Logo } from './Logo';
-import { Search, Settings, Globe, Menu, X } from 'lucide-react';
+import { Search, Settings, Globe, Menu, X, Activity } from 'lucide-react';
 
 interface Props {
   language: Language;
@@ -9,6 +9,8 @@ interface Props {
   onOpenSettings: () => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  onOpenOwnerAnalytics: () => void;
+  isOwnerAuthenticated: boolean;
 }
 
 export const Header: React.FC<Props> = ({
@@ -17,12 +19,28 @@ export const Header: React.FC<Props> = ({
   onOpenSettings,
   searchQuery,
   onSearchChange,
+  onOpenOwnerAnalytics,
+  isOwnerAuthenticated,
 }) => {
   const isSo = language === 'so';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const logoTapRef = useRef<number[]>([]);
 
   const toggleLanguage = () => {
     onLanguageChange(isSo ? 'en' : 'so');
+  };
+
+  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const now = Date.now();
+    const recent = logoTapRef.current.filter((t) => now - t < 2500);
+    recent.push(now);
+    logoTapRef.current = recent;
+
+    if (recent.length >= 5) {
+      e.preventDefault();
+      logoTapRef.current = [];
+      onOpenOwnerAnalytics();
+    }
   };
 
   const navLinks = [
@@ -36,10 +54,11 @@ export const Header: React.FC<Props> = ({
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Brand Wordmark (supports discreet 5-tap owner trigger) */}
           <a
             href="#home"
-            className="flex items-center gap-2.5 text-[#0A2342] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E88E5] rounded"
+            onClick={handleBrandClick}
+            className="flex items-center gap-2.5 text-[#0A2342] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E88E5] rounded select-none"
           >
             <Logo size={26} className="w-6.5 h-6.5 shrink-0" />
             <span className="font-bold text-base sm:text-lg tracking-tight">
@@ -92,6 +111,18 @@ export const Header: React.FC<Props> = ({
               <span>{isSo ? 'English' : 'Soomaali'}</span>
             </button>
 
+            {/* Owner-only quick menu button (never rendered for public visitors) */}
+            {isOwnerAuthenticated && (
+              <button
+                onClick={onOpenOwnerAnalytics}
+                className="p-1.5 text-[#1E88E5] hover:text-[#0A2342] hover:bg-[#E3F2FD] rounded-md border border-[#1E88E5]/40 transition-colors relative"
+                title={isSo ? 'Xogta Booqdayaasha (Live)' : 'Live Visitor Analytics'}
+              >
+                <Activity className="w-4 h-4" />
+                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500" />
+              </button>
+            )}
+
             {/* Settings button */}
             <button
               onClick={onOpenSettings}
@@ -140,6 +171,18 @@ export const Header: React.FC<Props> = ({
               {isSo ? link.labelSo : link.labelEn}
             </a>
           ))}
+          {isOwnerAuthenticated && (
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenOwnerAnalytics();
+              }}
+              className="flex items-center gap-2 w-full py-2 text-sm font-semibold text-[#1E88E5]"
+            >
+              <Activity className="w-4 h-4" />
+              <span>{isSo ? 'Xogta Booqdayaasha (Live)' : 'Live Visitor Analytics'}</span>
+            </button>
+          )}
         </div>
       )}
     </header>

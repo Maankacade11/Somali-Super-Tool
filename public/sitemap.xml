@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Homepage -->
+  <url>
+    <loc>https://somali-super-tool.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="so" href="https://somali-super-tool.vercel.app/?lang=so" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://somali-super-tool.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://somali-super-tool.vercel.app/" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Categories -->
+  <url><loc>https://somali-super-tool.vercel.app/?category=ganacsi</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?category=waxbarasho</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?category=shaqo</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?category=maaliyad</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?category=nolol</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?category=qoraal</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <!-- All 37 Tools -->
+  <url><loc>https://somali-super-tool.vercel.app/?tool=profit-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=invoice-gen</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=expense-split</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=salary-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=ussd-builder</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=construction-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=gpa-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=scientific-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=word-counter</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=unit-converter</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=cv-builder</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=daily-tasks</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=pomodoro-timer</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=quick-notepad</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=currency-converter</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=remittance-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=loan-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=zakat-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=inheritance-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=prayer-times</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=date-converter</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=world-clock</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=fuel-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=bmi-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=age-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=water-tracker</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=meal-planner</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=blood-pressure</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=walking-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=sleep-calc</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=tasbeeh-counter</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=password-gen</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=qr-gen</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=case-converter</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=text-diff</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=somali-proverbs</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://somali-super-tool.vercel.app/?tool=somali-glossary</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>

@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "VisitorSession": {
+      "title": "Visitor Session",
+      "description": "Represents a single browser visit session with device, OS, browser, timezone, and tool usage telemetry.",
+      "type": "object",
+      "properties": {
+        "visitorId": {
+          "type": "string",
+          "description": "Anonymous browser visitor identifier persisted in localStorage.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionSecret": {
+          "type": "string",
+          "description": "Per-session secret token used to authorize heartbeats from the originating tab only.",
+          "minLength": 12,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceType": {
+          "type": "string",
+          "description": "Category of the visitor device.",
+          "enum": ["mobile", "tablet", "desktop"]
+        },
+        "deviceModel": {
+          "type": "string",
+          "description": "Friendly detected device model or platform.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "os": {
+          "type": "string",
+          "description": "Detected operating system and version.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "browser": {
+          "type": "string",
+          "description": "Detected web browser name.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "screenRes": {
+          "type": "string",
+          "description": "Screen dimensions such as 390x844 or 1440x900.",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "language": {
+          "type": "string",
+          "description": "Browser navigator language code.",
+          "minLength": 2,
+          "maxLength": 16
+        },
+        "appLanguage": {
+          "type": "string",
+          "description": "Selected toolkit UI language.",
+          "enum": ["so", "en"]
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA timezone reported by the visitor browser.",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "referrer": {
+          "type": "string",
+          "description": "Traffic source hostname or Direct.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isReturning": {
+          "type": "boolean",
+          "description": "Whether the visitorId has visited previously."
+        },
+        "pageViews": {
+          "type": "integer",
+          "description": "Number of views/actions during this session."
+        },
+        "toolsOpenedCount": {
+          "type": "integer",
+          "description": "Total tools opened in this session."
+        },
+        "lastTool": {
+          "type": "string",
+          "description": "ID of the most recently opened tool or none.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "toolsUsed": {
+          "type": "array",
+          "description": "List of tool IDs opened during this session (max 15)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session started."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest heartbeat or activity."
+        }
+      },
+      "required": [
+        "visitorId",
+        "sessionSecret",
+        "deviceType",
+        "deviceModel",
+        "os",
+        "browser",
+        "screenRes",
+        "language",
+        "appLanguage",
+        "timezone",
+        "referrer",
+        "isReturning",
+        "pageViews",
+        "toolsOpenedCount",
+        "lastTool",
+        "toolsUsed",
+        "createdAt",
+        "lastSeenAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Authorized website owner or administrator document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/visitor_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/VisitorSession" },
+      "description": "Live visitor sessions with device, browser, and tool telemetry. Public create/session-scoped heartbeat update; Owner-only read/list/delete."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role mapping readable only by the matching user or owner."
+    }
+  }
+}

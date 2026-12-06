@@ -1,0 +1,26 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Navy Blue Base Container -->
+  <rect width="512" height="512" rx="96" fill="#0A2342"/>
+  
+  <!-- Subtle Internal Grid Matrix -->
+  <rect x="56" y="56" width="400" height="400" rx="48" stroke="#1E88E5" stroke-width="6" stroke-opacity="0.25"/>
+  <line x1="256" y1="72" x2="256" y2="440" stroke="#1E88E5" stroke-width="12" stroke-opacity="0.35" stroke-linecap="round"/>
+  <line x1="72" y1="256" x2="440" y2="256" stroke="#1E88E5" stroke-width="12" stroke-opacity="0.35" stroke-linecap="round"/>
+  
+  <!-- Modular Tool Elements -->
+  <!-- Top Left: Digital Block / Calculator Node -->
+  <rect x="112" y="112" width="88" height="88" rx="20" fill="#1E88E5"/>
+  <circle cx="156" cy="156" r="14" fill="#FFFFFF"/>
+  
+  <!-- Top Right: Ruler / Caliper Precision Angle -->
+  <path d="M312 112H400V200" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="400" cy="112" r="10" fill="#1E88E5"/>
+  
+  <!-- Bottom Left: Pen / Compass Vector Arrow -->
+  <path d="M112 400L200 312" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
+  <path d="M156 312H200V356" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Bottom Right: Focus & Balance Node -->
+  <circle cx="356" cy="356" r="44" fill="#1E88E5"/>
+  <circle cx="356" cy="356" r="20" fill="#FFFFFF"/>
+</svg>

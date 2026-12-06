@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 8 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'ganaralducaale@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidVisitorSession(data) {
+      return data.keys().hasAll([
+          'visitorId', 'sessionSecret', 'deviceType', 'deviceModel', 'os',
+          'browser', 'screenRes', 'language', 'appLanguage', 'timezone',
+          'referrer', 'isReturning', 'pageViews', 'toolsOpenedCount',
+          'lastTool', 'toolsUsed', 'createdAt', 'lastSeenAt'
+        ])
+        && data.keys().hasOnly([
+          'visitorId', 'sessionSecret', 'deviceType', 'deviceModel', 'os',
+          'browser', 'screenRes', 'language', 'appLanguage', 'timezone',
+          'referrer', 'isReturning', 'pageViews', 'toolsOpenedCount',
+          'lastTool', 'toolsUsed', 'createdAt', 'lastSeenAt'
+        ])
+        && data.visitorId is string && data.visitorId.size() >= 8 && data.visitorId.size() <= 64 && data.visitorId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.sessionSecret is string && data.sessionSecret.size() >= 12 && data.sessionSecret.size() <= 64 && data.sessionSecret.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.deviceType in ['mobile', 'tablet', 'desktop']
+        && data.deviceModel is string && data.deviceModel.size() >= 1 && data.deviceModel.size() <= 80
+        && data.os is string && data.os.size() >= 1 && data.os.size() <= 40
+        && data.browser is string && data.browser.size() >= 1 && data.browser.size() <= 40
+        && data.screenRes is string && data.screenRes.size() >= 3 && data.screenRes.size() <= 24
+        && data.language is string && data.language.size() >= 2 && data.language.size() <= 16
+        && data.appLanguage in ['so', 'en']
+        && data.timezone is string && data.timezone.size() >= 2 && data.timezone.size() <= 64
+        && data.referrer is string && data.referrer.size() >= 1 && data.referrer.size() <= 120
+        && data.isReturning is bool
+        && data.pageViews is int && data.pageViews >= 1 && data.pageViews <= 10000
+        && data.toolsOpenedCount is int && data.toolsOpenedCount >= 0 && data.toolsOpenedCount <= 10000
+        && data.lastTool is string && data.lastTool.size() >= 1 && data.lastTool.size() <= 64
+        && data.toolsUsed is list && data.toolsUsed.size() <= 15
+        && (data.toolsUsed.size() == 0 || (data.toolsUsed[0] is string && data.toolsUsed[0].size() <= 64))
+        && data.createdAt is timestamp
+        && data.lastSeenAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 128
+        && data.role in ['owner', 'admin']
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collections ---
+    match /visitor_sessions/{sessionId} {
+      allow get: if isAdmin() && isValidId(sessionId);
+      allow list: if isAdmin();
+
+      allow create: if isValidId(sessionId)
+        && isValidVisitorSession(incoming())
+        && incoming().createdAt == request.time
+        && incoming().lastSeenAt == request.time
+        && incoming().pageViews == 1
+        && incoming().toolsOpenedCount == 0
+        && incoming().lastTool == 'none'
+        && incoming().toolsUsed.size() == 0;
+
+      allow update: if isValidId(sessionId)
+        && isValidVisitorSession(incoming())
+        && (
+          isAdmin() || (
+            incoming().sessionSecret == existing().sessionSecret
+            && incoming().visitorId == existing().visitorId
+            && incoming().createdAt == existing().createdAt
+            && incoming().lastSeenAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'lastSeenAt', 'appLanguage', 'pageViews', 'toolsOpenedCount', 'lastTool', 'toolsUsed'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(sessionId);
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isAdmin() || (isSignedIn() && request.auth.uid == uid));
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(uid) && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+  }
+}

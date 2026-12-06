@@ -3,19 +3,191 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Somali Super Toolkit — Dhammaan qalabkaaga, hal meel</title>
-    <meta name="description" content="Dhammaan qalabkaaga, hal meel. Qalab bilaash ah oo kuu fududaynaya shaqada, ganacsiga, waxbarashada iyo hawlaha maalinlaha ah." />
+    <meta name="theme-color" content="#0A2342" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <title>Somali Super Toolkit — Qalabkaaga Maalinlaha oo Bilaash ah</title>
+    <meta
+      name="description"
+      content="Isticmaal 37 qalab oo bilaash ah: Xisaabiyaha Sakada, GPA, Lacagaha, Qaansheegta, Salaadaha, CV-ga, iyo Caafimaadka. Fudud, ammaan ah, kuna shaqeeya offline."
+    />
+
+    <!-- Canonical & Multilingual Alternates -->
+    <link rel="canonical" href="https://somali-super-tool.vercel.app/" />
+    <link rel="alternate" hreflang="so" href="https://somali-super-tool.vercel.app/?lang=so" />
+    <link rel="alternate" hreflang="en" href="https://somali-super-tool.vercel.app/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://somali-super-tool.vercel.app/" />
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="google13cf4ed7cca501f1" />
+    <meta name="google-site-verification" content="13cf4ed7cca501f1" />
+
+    <!-- Crawling & Indexing Directives -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta
+      name="keywords"
+      content="Somali Super Toolkit, Somali Super Tool, Qalabka Soomaalida, Qalab Bilaash ah, Xisaabiyaha Sakada, Zakat Calculator Somali, Xisaabiyaha GPA, Somali Currency Converter, USD to SOS, EVC Plus USSD Builder, Invoice Generator Somali, CV Builder Somali, Jadwalka Salaadaha Soomaaliya, Hijri Date Converter, Maahmaahyada Soomaaliyeed, Somali Tech Glossary, Tasbeeh Counter, Dhaxalka Islaamka"
+    />
+    <meta name="author" content="Somali Super Toolkit" />
+    <meta name="application-name" content="Somali Super Toolkit" />
+
+    <!-- OpenGraph & Social Cards -->
+    <meta property="og:site_name" content="Somali Super Toolkit" />
+    <meta property="og:url" content="https://somali-super-tool.vercel.app/" />
+    <meta property="og:locale" content="so_SO" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="Somali Super Toolkit — Dhammaan qalabkaaga, hal meel" />
-    <meta property="og:description" content="Qalab bilaash ah oo kuu fududaynaya shaqada, ganacsiga, waxbarashada iyo hawlaha maalinlaha ah." />
+    <meta
+      property="og:description"
+      content="37 qalab oo bilaash ah oo loogu talagalay ganacsiga, waxbarashada, maaliyadda, salaadaha, iyo nolol maalmeedka bulshada Soomaaliyeed."
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://somali-super-tool.vercel.app/og-image.svg" />
+    <meta property="og:image:alt" content="Somali Super Toolkit — Dhammaan qalabkaaga, hal meel" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Somali Super Toolkit — Dhammaan qalabkaaga, hal meel" />
+    <meta
+      name="twitter:description"
+      content="37 qalab oo bilaash ah: Xisaabiyaha Sakada, GPA, Lacagaha, Qaansheegta, Salaadaha, CV-ga, iyo Caafimaadka."
+    />
+    <meta name="twitter:image" content="https://somali-super-tool.vercel.app/og-image.svg" />
+
+    <!-- Schema.org Structured Data (@graph for Google Rich Results) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://somali-super-tool.vercel.app/#website",
+          "url": "https://somali-super-tool.vercel.app/",
+          "name": "Somali Super Toolkit",
+          "alternateName": ["Qalabka Soomaalida", "Somali Super Tool"],
+          "inLanguage": ["so", "en"],
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://somali-super-tool.vercel.app/?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://somali-super-tool.vercel.app/#organization",
+          "name": "Somali Super Toolkit",
+          "url": "https://somali-super-tool.vercel.app/",
+          "logo": "https://somali-super-tool.vercel.app/logo.svg",
+          "email": "ganaralducaale@gmail.com"
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://somali-super-tool.vercel.app/#webapp",
+          "name": "Somali Super Toolkit",
+          "url": "https://somali-super-tool.vercel.app/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
+          "inLanguage": ["so", "en"],
+          "description": "Madal bilaash ah oo ay ku jiraan 37 qalab oo loogu talagalay ganacsiga, waxbarashada, maaliyadda, diinta, caafimaadka, iyo nolol maalmeedka bulshada Soomaaliyeed.",
+          "featureList": [
+            "Xisaabiyaha Faa'iidada & Qaansheegta Ganacsiga (Profit & Invoice)",
+            "Xisaabiyaha GPA & Dhisaha CV-ga (Education & Career)",
+            "Xisaabiyaha Sakada & Dhaxalka Islaamka (Zakat & Inheritance)",
+            "Beddelaha Lacagaha & Xawaaladda (USD, SOS, SLSH, KES, ETB)",
+            "Jadwalka Salaadaha Soomaaliya, Hijri & Tasbiix Dijitaal ah",
+            "Caafimaadka, Biyaha, Cadaadiska Dhiigga & Qorshaha Cuntada",
+            "Maahmaahyada Soomaaliyeed & Qaamuuska Tiknoolajiyadda"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@id": "https://somali-super-tool.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "ItemList",
+          "name": "Qaybaha Qalabka Somali Super Toolkit",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Ganacsi (Business Tools)", "url": "https://somali-super-tool.vercel.app/?category=ganacsi" },
+            { "@type": "ListItem", "position": 2, "name": "Waxbarasho (Education Tools)", "url": "https://somali-super-tool.vercel.app/?category=waxbarasho" },
+            { "@type": "ListItem", "position": 3, "name": "Shaqo (Work & Productivity)", "url": "https://somali-super-tool.vercel.app/?category=shaqo" },
+            { "@type": "ListItem", "position": 4, "name": "Maaliyad (Finance & Islamic Tools)", "url": "https://somali-super-tool.vercel.app/?category=maaliyad" },
+            { "@type": "ListItem", "position": 5, "name": "Nolol Maalmeed (Lifestyle & Health)", "url": "https://somali-super-tool.vercel.app/?category=nolol" },
+            { "@type": "ListItem", "position": 6, "name": "Qoraal (Writing, QR & Culture)", "url": "https://somali-super-tool.vercel.app/?category=qoraal" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Waa maxay Somali Super Toolkit, ma bilaash baa?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Somali Super Toolkit waa madal 100% bilaash ah oo ay ku jiraan 37 qalab oo loogu talagalay ganacsatada, ardayda, shaqooyinka, maaliyadda, iyo nolol maalmeedka bulshada Soomaaliyeed iyada oo aan lahayn wax lacag-bixin ah ama isdiiwaangelin qasab ah."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qalabku ma ku shaqeeyaa internet la'aan (Offline)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Haa. Marka bogga hal mar la furo, dhammaan 37-da qalab waxay si toos ah ugu shaqeeyaan biraawsarkaaga gudihiisa iyadoo xogtaada sida qoraallada, hawlaha, iyo xisaabaadku ay ku keydsamaan qalabkaaga kaliya."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qalabkee ugu muhiimsan ee ku jira Somali Super Toolkit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Waxaa ku jira Xisaabiyaha Sakada iyo Dhaxalka Islaamka, Beddelaha Lacagaha (USD, SOS, SLSH, KES, ETB), Xisaabiyaha GPA, Dhisaha CV-ga, Sameeyaha Qaansheegta (Invoice), Jadwalka Salaadaha Soomaaliya, Tasbiixda Dijitaalka ah, iyo Qaamuuska Eray-bixinta Soomaaliga."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Ma loo baahan yahay inaan koonto (Account) samaysto si aan u isticmaalo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Maya, looma baahna wax diiwaangelin ah ama furasho koonto. Qalab kasta hal ama laba gujin ayaad toos ugu furan kartaa taleefankaaga ama kumbuyuutarkaaga."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   </head>
   <body class="bg-white text-slate-900 antialiased font-sans">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 800px; margin: 40px auto; padding: 20px; font-family: sans-serif;">
+        <h1>Somali Super Toolkit — Dhammaan qalabkaaga, hal meel</h1>
+        <p>Qalab bilaash ah oo kuu fududaynaya shaqada, ganacsiga, waxbarashada, maaliyadda, diinta iyo hawlaha maalinlaha ah ee bulshada Soomaaliyeed.</p>
+        <h2>Qaybaha Qalabka</h2>
+        <ul>
+          <li><strong>Ganacsi:</strong> Xisaabiyaha Faa'iidada, Sameeyaha Qaansheegta (Invoice), Qaybiyaha Kharashka, Xisaabiyaha Mushaharka, Dhisaha USSD, Qiyaasaha Dhismaha.</li>
+          <li><strong>Waxbarasho:</strong> Xisaabiyaha GPA, Xisaabiyaha Sayniska, Tiriyaha Erayada, Beddelaha Halbeegyada, Dhisaha CV-ga.</li>
+          <li><strong>Shaqo:</strong> Liiska Hawlaha Maalinta, Saacadda Pomodoro, Xusuus-qor Degdeg ah.</li>
+          <li><strong>Maaliyad &amp; Diin:</strong> Beddelaha Lacagaha (USD, SOS, SLSH, KES, ETB), Xisaabiyaha Xawaaladda, Xisaabiyaha Deynta, Xisaabiyaha Sakada, Xisaabiyaha Dhaxalka Islaamka.</li>
+          <li><strong>Nolol Maalmeed:</strong> Jadwalka Salaadaha Soomaaliya, Tasbiix Dijitaal ah, Taariikhda Hijriga, Saacadaha Adduunka, Shidaalka, BMI, Da'da, Biyaha, Cuntada Qoyska, Cadaadiska Dhiigga, Socodka, Hurddada.</li>
+          <li><strong>Qoraal &amp; Dhaqan:</strong> Furaha Sirta ah, Sameeyaha QR Code, Beddelaha Xarfaha, Is-barbardhigaha Qoraalka, Maahmaahyada Soomaaliyeed, Qaamuuska Eray-bixinta Casriga ah.</li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
