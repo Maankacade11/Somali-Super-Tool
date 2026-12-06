@@ -10,7 +10,7 @@
       ]
     },
     {
-      "source": "/(logo.svg|favicon.svg|og-image.svg)",
+      "source": "/(logo.svg|favicon.svg|og-image.svg|og-image.png|icon-192.png|icon-512.png)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -32,7 +32,20 @@
       ]
     },
     {
-      "source": "/robots.txt",
+      "source": "/opensearch.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/opensearchdescription+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(robots.txt|llms.txt)",
       "headers": [
         {
           "key": "Content-Type",
@@ -69,7 +82,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest|logo\\.svg|favicon\\.svg|og-image\\.svg|google13cf4ed7cca501f1\\.html).*)",
+      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|llms\\.txt|opensearch\\.xml|manifest\\.webmanifest|logo\\.svg|favicon\\.svg|og-image\\.svg|og-image\\.png|icon-192\\.png|icon-512\\.png|google13cf4ed7cca501f1\\.html).*)",
       "destination": "/index.html"
     }
   ]

@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0A2342" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="search" type="application/opensearchdescription+xml" title="Somali Super Toolkit" href="/opensearch.xml" />
 
     <title>Somali Super Toolkit — Qalabkaaga Maalinlaha oo Bilaash ah</title>
     <meta
@@ -34,7 +36,7 @@
     <meta name="author" content="Somali Super Toolkit" />
     <meta name="application-name" content="Somali Super Toolkit" />
 
-    <!-- OpenGraph & Social Cards -->
+    <!-- OpenGraph & Social Cards (1200x630 PNG for WhatsApp, Facebook, LinkedIn, Google Discover) -->
     <meta property="og:site_name" content="Somali Super Toolkit" />
     <meta property="og:url" content="https://somali-super-tool.vercel.app/" />
     <meta property="og:locale" content="so_SO" />
@@ -45,8 +47,8 @@
       content="37 qalab oo bilaash ah oo loogu talagalay ganacsiga, waxbarashada, maaliyadda, salaadaha, iyo nolol maalmeedka bulshada Soomaaliyeed."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://somali-super-tool.vercel.app/og-image.svg" />
-    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image" content="https://somali-super-tool.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Somali Super Toolkit — Dhammaan qalabkaaga, hal meel" />
@@ -58,7 +60,7 @@
       name="twitter:description"
       content="37 qalab oo bilaash ah: Xisaabiyaha Sakada, GPA, Lacagaha, Qaansheegta, Salaadaha, CV-ga, iyo Caafimaadka."
     />
-    <meta name="twitter:image" content="https://somali-super-tool.vercel.app/og-image.svg" />
+    <meta name="twitter:image" content="https://somali-super-tool.vercel.app/og-image.png" />
 
     <!-- Schema.org Structured Data (@graph for Google Rich Results) -->
     <script type="application/ld+json">
@@ -86,7 +88,7 @@
           "@id": "https://somali-super-tool.vercel.app/#organization",
           "name": "Somali Super Toolkit",
           "url": "https://somali-super-tool.vercel.app/",
-          "logo": "https://somali-super-tool.vercel.app/logo.svg",
+          "logo": "https://somali-super-tool.vercel.app/icon-512.png",
           "email": "ganaralducaale@gmail.com"
         },
         {
@@ -134,7 +136,9 @@
             { "@type": "ListItem", "position": 11, "name": "Soo-saaraha Qaansheegta (Invoice Generator)", "url": "https://somali-super-tool.vercel.app/?tool=invoice-gen" },
             { "@type": "ListItem", "position": 12, "name": "Dhisaha CV-ga (Somali CV Builder)", "url": "https://somali-super-tool.vercel.app/?tool=cv-builder" },
             { "@type": "ListItem", "position": 13, "name": "Maahmaahyada Soomaaliyeed (Somali Proverbs)", "url": "https://somali-super-tool.vercel.app/?tool=somali-proverbs" },
-            { "@type": "ListItem", "position": 14, "name": "Tasbiix & Dikri Dijitaal ah", "url": "https://somali-super-tool.vercel.app/?tool=tasbeeh-counter" }
+            { "@type": "ListItem", "position": 14, "name": "Tasbiix & Dikri Dijitaal ah", "url": "https://somali-super-tool.vercel.app/?tool=tasbeeh-counter" },
+            { "@type": "ListItem", "position": 15, "name": "Soo-saaraha Koodhka USSD (EVC / Zaad)", "url": "https://somali-super-tool.vercel.app/?tool=ussd-builder" },
+            { "@type": "ListItem", "position": 16, "name": "Xisaabiyaha Dhaxalka Islaamka", "url": "https://somali-super-tool.vercel.app/?tool=inheritance-calc" }
           ]
         },
         {
@@ -185,17 +189,17 @@
   <body class="bg-white text-slate-900 antialiased font-sans">
     <div id="root"></div>
     <noscript>
-      <main style="max-width: 800px; margin: 40px auto; padding: 20px; font-family: sans-serif;">
+      <main style="max-width: 860px; margin: 40px auto; padding: 20px; font-family: sans-serif; line-height: 1.6;">
         <h1>Somali Super Toolkit — Dhammaan qalabkaaga, hal meel</h1>
         <p>Qalab bilaash ah oo kuu fududaynaya shaqada, ganacsiga, waxbarashada, maaliyadda, diinta iyo hawlaha maalinlaha ah ee bulshada Soomaaliyeed.</p>
-        <h2>Qaybaha Qalabka</h2>
+        <h2>6 Qaybood &amp; 37 Qalab oo Bilaash ah</h2>
         <ul>
-          <li><strong>Ganacsi:</strong> Xisaabiyaha Faa'iidada, Sameeyaha Qaansheegta (Invoice), Qaybiyaha Kharashka, Xisaabiyaha Mushaharka, Dhisaha USSD, Qiyaasaha Dhismaha.</li>
-          <li><strong>Waxbarasho:</strong> Xisaabiyaha GPA, Xisaabiyaha Sayniska, Tiriyaha Erayada, Beddelaha Halbeegyada, Dhisaha CV-ga.</li>
-          <li><strong>Shaqo:</strong> Liiska Hawlaha Maalinta, Saacadda Pomodoro, Xusuus-qor Degdeg ah.</li>
-          <li><strong>Maaliyad &amp; Diin:</strong> Beddelaha Lacagaha (USD, SOS, SLSH, KES, ETB), Xisaabiyaha Xawaaladda, Xisaabiyaha Deynta, Xisaabiyaha Sakada, Xisaabiyaha Dhaxalka Islaamka.</li>
-          <li><strong>Nolol Maalmeed:</strong> Jadwalka Salaadaha Soomaaliya, Tasbiix Dijitaal ah, Taariikhda Hijriga, Saacadaha Adduunka, Shidaalka, BMI, Da'da, Biyaha, Cuntada Qoyska, Cadaadiska Dhiigga, Socodka, Hurddada.</li>
-          <li><strong>Qoraal &amp; Dhaqan:</strong> Furaha Sirta ah, Sameeyaha QR Code, Beddelaha Xarfaha, Is-barbardhigaha Qoraalka, Maahmaahyada Soomaaliyeed, Qaamuuska Eray-bixinta Casriga ah.</li>
+          <li><a href="/?category=ganacsi"><strong>Ganacsi:</strong></a> <a href="/?tool=profit-calc">Xisaabiyaha Faa'iidada</a>, <a href="/?tool=invoice-gen">Sameeyaha Qaansheegta (Invoice)</a>, <a href="/?tool=expense-split">Qaybiyaha Kharashka</a>, <a href="/?tool=salary-calc">Xisaabiyaha Mushaharka</a>, <a href="/?tool=ussd-builder">Dhisaha USSD (EVC Plus/Zaad)</a>, <a href="/?tool=construction-calc">Qiyaasaha Dhismaha</a>.</li>
+          <li><a href="/?category=waxbarasho"><strong>Waxbarasho:</strong></a> <a href="/?tool=gpa-calc">Xisaabiyaha GPA</a>, <a href="/?tool=scientific-calc">Xisaabiyaha Sayniska</a>, <a href="/?tool=word-counter">Tiriyaha Erayada</a>, <a href="/?tool=unit-converter">Beddelaha Halbeegyada</a>, <a href="/?tool=cv-builder">Dhisaha CV-ga</a>.</li>
+          <li><a href="/?category=shaqo"><strong>Shaqo:</strong></a> <a href="/?tool=daily-tasks">Liiska Hawlaha Maalinta</a>, <a href="/?tool=pomodoro-timer">Saacadda Pomodoro</a>, <a href="/?tool=quick-notepad">Xusuus-qor Degdeg ah</a>.</li>
+          <li><a href="/?category=maaliyad"><strong>Maaliyad &amp; Diin:</strong></a> <a href="/?tool=currency-converter">Beddelaha Lacagaha (USD, SOS, SLSH, KES, ETB)</a>, <a href="/?tool=remittance-calc">Xisaabiyaha Xawaaladda</a>, <a href="/?tool=loan-calc">Xisaabiyaha Deynta</a>, <a href="/?tool=zakat-calc">Xisaabiyaha Sakada</a>, <a href="/?tool=inheritance-calc">Xisaabiyaha Dhaxalka Islaamka</a>.</li>
+          <li><a href="/?category=nolol"><strong>Nolol Maalmeed &amp; Caafimaad:</strong></a> <a href="/?tool=prayer-times">Jadwalka Salaadaha Soomaaliya</a>, <a href="/?tool=tasbeeh-counter">Tasbiix Dijitaal ah</a>, <a href="/?tool=date-converter">Taariikhda Hijriga</a>, <a href="/?tool=world-clock">Saacadaha Adduunka</a>, <a href="/?tool=fuel-calc">Xisaabiyaha Shidaalka</a>, <a href="/?tool=bmi-calc">Cabbirka BMI</a>, <a href="/?tool=age-calc">Xisaabiyaha Da'da</a>, <a href="/?tool=water-tracker">Koobiyaha Biyaha</a>, <a href="/?tool=meal-planner">Jadwalka Cuntada Qoyska</a>, <a href="/?tool=blood-pressure">Cadaadiska Dhiigga</a>, <a href="/?tool=walking-calc">Tiriyaha Socodka</a>, <a href="/?tool=sleep-calc">Xisaabiyaha Hurddada</a>.</li>
+          <li><a href="/?category=qoraal"><strong>Qoraal &amp; Dhaqan:</strong></a> <a href="/?tool=password-gen">Furaha Sirta ah</a>, <a href="/?tool=qr-gen">Sameeyaha QR Code</a>, <a href="/?tool=case-converter">Beddelaha Xarfaha</a>, <a href="/?tool=text-diff">Is-barbardhigaha Qoraalka</a>, <a href="/?tool=somali-proverbs">Maahmaahyada Soomaaliyeed</a>, <a href="/?tool=somali-glossary">Qaamuuska Eray-bixinta Casriga ah</a>.</li>
         </ul>
       </main>
     </noscript>

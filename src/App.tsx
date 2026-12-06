@@ -168,6 +168,7 @@ export default function App() {
       language,
       activeTool,
       activeCategory: currentCat,
+      searchQuery,
     });
 
     try {
@@ -187,7 +188,7 @@ export default function App() {
     } catch {
       // ignore history errors in sandboxed iframes
     }
-  }, [language, activeTool, selectedCategory]);
+  }, [language, activeTool, selectedCategory, searchQuery]);
 
   // Sync favorites
   useEffect(() => {

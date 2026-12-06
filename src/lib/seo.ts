@@ -38,10 +38,12 @@ export function updateSeoMeta({
   language,
   activeTool,
   activeCategory,
+  searchQuery,
 }: {
   language: Language;
   activeTool: Tool | null;
   activeCategory: Category | undefined;
+  searchQuery?: string;
 }) {
   const isSo = language === 'so';
   const origin =
@@ -142,6 +144,16 @@ export function updateSeoMeta({
         },
       ],
     });
+  } else if (searchQuery && searchQuery.trim()) {
+    const cleanQ = searchQuery.trim();
+    title = isSo
+      ? `Raadinta "${cleanQ}" — Somali Super Toolkit`
+      : `Search "${cleanQ}" — Somali Super Toolkit`;
+    description = isSo
+      ? `Natiijooyinka raadinta qalabka "${cleanQ}" ee Somali Super Toolkit.`
+      : `Search results for "${cleanQ}" on Somali Super Toolkit.`;
+    canonicalUrl = homeUrl;
+    upsertDynamicJsonLd(null);
   } else {
     title = isSo
       ? 'Somali Super Toolkit — Qalabkaaga Maalinlaha oo Bilaash ah'

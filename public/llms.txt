@@ -1,0 +1,56 @@
+# Somali Super Toolkit
+
+> Madal 100% bilaash ah oo ay ku jiraan 37 qalab oo Soomaali & English ah oo loogu talagalay ganacsiga, waxbarashada, maaliyadda, diinta, caafimaadka, iyo nolol maalmeedka. Dhammaan qalabku waxay si degdeg ah ugu shaqeeyaan offline.
+
+- Website: https://somali-super-tool.vercel.app/
+- Languages: Somali (`so`), English (`en`)
+- Sitemap: https://somali-super-tool.vercel.app/sitemap.xml
+
+## Categories
+
+- [Ganacsi (Business)](https://somali-super-tool.vercel.app/?category=ganacsi): Xisaabiyaha faa'iidada, qaansheegta, mushaharka, USSD, dhismaha.
+- [Waxbarasho (Education)](https://somali-super-tool.vercel.app/?category=waxbarasho): Xisaabiyaha GPA, sayniska, tiriyaha erayada, halbeegyada, dhisaha CV-ga.
+- [Shaqo (Work & Productivity)](https://somali-super-tool.vercel.app/?category=shaqo): Liiska hawlaha maalinta, saacadda Pomodoro, xusuus-qor degdeg ah.
+- [Maaliyad (Finance & Islamic)](https://somali-super-tool.vercel.app/?category=maaliyad): Beddelaha lacagaha (USD/SOS/SLSH/KES/ETB), xawaaladda, deynta, sakada, dhaxalka Islaamka.
+- [Nolol Maalmeed (Lifestyle & Health)](https://somali-super-tool.vercel.app/?category=nolol): Jadwalka salaadaha Soomaaliya, taariikhda Hijriga, tasbiix dijitaal ah, biyaha, cuntada qoyska, cadaadiska dhiigga, socodka, hurddada, shidaalka, BMI, da'da.
+- [Qoraal & Dhaqan (Writing & Culture)](https://somali-super-tool.vercel.app/?category=qoraal): Furaha sirta ah, QR Code, beddelaha xarfaha, is-barbardhigaha qoraalka, maahmaahyada Soomaaliyeed, qaamuuska tiknoolajiyadda.
+
+## All 37 Tools
+
+- [Profit Margin Calculator](https://somali-super-tool.vercel.app/?tool=profit-calc)
+- [Invoice & Receipt Generator](https://somali-super-tool.vercel.app/?tool=invoice-gen)
+- [Bill & Expense Splitter](https://somali-super-tool.vercel.app/?tool=expense-split)
+- [Salary & Net Pay Calculator](https://somali-super-tool.vercel.app/?tool=salary-calc)
+- [Somali Mobile Money USSD Code Builder](https://somali-super-tool.vercel.app/?tool=ussd-builder)
+- [Somali Land & Construction Estimator](https://somali-super-tool.vercel.app/?tool=construction-calc)
+- [GPA & Grade Calculator](https://somali-super-tool.vercel.app/?tool=gpa-calc)
+- [Scientific Calculator](https://somali-super-tool.vercel.app/?tool=scientific-calc)
+- [Word & Character Counter](https://somali-super-tool.vercel.app/?tool=word-counter)
+- [Unit & Measurement Converter](https://somali-super-tool.vercel.app/?tool=unit-converter)
+- [CV & Resume Builder](https://somali-super-tool.vercel.app/?tool=cv-builder)
+- [Daily Task & Checklist Manager](https://somali-super-tool.vercel.app/?tool=daily-tasks)
+- [Pomodoro Focus Timer](https://somali-super-tool.vercel.app/?tool=pomodoro-timer)
+- [Quick Private Notepad](https://somali-super-tool.vercel.app/?tool=quick-notepad)
+- [Somali & Global Currency Converter](https://somali-super-tool.vercel.app/?tool=currency-converter)
+- [Remittance Fee & Rate Estimator](https://somali-super-tool.vercel.app/?tool=remittance-calc)
+- [Loan & Installment Calculator](https://somali-super-tool.vercel.app/?tool=loan-calc)
+- [Zakat Calculator (Cash, Gold & Livestock)](https://somali-super-tool.vercel.app/?tool=zakat-calc)
+- [Islamic Inheritance Calculator](https://somali-super-tool.vercel.app/?tool=inheritance-calc)
+- [Somalia Prayer Times](https://somali-super-tool.vercel.app/?tool=prayer-times)
+- [Hijri & Gregorian Date Converter](https://somali-super-tool.vercel.app/?tool=date-converter)
+- [Somali Diaspora World Clock](https://somali-super-tool.vercel.app/?tool=world-clock)
+- [Fuel & Trip Cost Calculator](https://somali-super-tool.vercel.app/?tool=fuel-calc)
+- [BMI & Ideal Weight Calculator](https://somali-super-tool.vercel.app/?tool=bmi-calc)
+- [Exact Age & Birthday Calculator](https://somali-super-tool.vercel.app/?tool=age-calc)
+- [Daily Water & Hydration Tracker](https://somali-super-tool.vercel.app/?tool=water-tracker)
+- [Somali Family Meal Planner & Grocery List](https://somali-super-tool.vercel.app/?tool=meal-planner)
+- [Blood Pressure Guide & Tracker](https://somali-super-tool.vercel.app/?tool=blood-pressure)
+- [Walking Steps & Distance Calculator](https://somali-super-tool.vercel.app/?tool=walking-calc)
+- [Sleep Cycle & Fajr Wake Optimizer](https://somali-super-tool.vercel.app/?tool=sleep-calc)
+- [Digital Tasbeeh & Dhikr Counter](https://somali-super-tool.vercel.app/?tool=tasbeeh-counter)
+- [Secure Password Generator](https://somali-super-tool.vercel.app/?tool=password-gen)
+- [QR Code Generator](https://somali-super-tool.vercel.app/?tool=qr-gen)
+- [Text Case & Line Formatter](https://somali-super-tool.vercel.app/?tool=case-converter)
+- [Text Difference Checker](https://somali-super-tool.vercel.app/?tool=text-diff)
+- [Somali Proverbs & Wisdom](https://somali-super-tool.vercel.app/?tool=somali-proverbs)
+- [Somali Modern Tech & Business Glossary](https://somali-super-tool.vercel.app/?tool=somali-glossary)
