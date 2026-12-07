@@ -19,6 +19,7 @@ import {
   where,
   Timestamp,
   deleteDoc,
+  updateDoc,
   doc,
 } from 'firebase/firestore';
 import {
@@ -37,7 +38,19 @@ import {
   ShieldAlert,
   Trash2,
   Wrench,
+  Mail,
+  CheckCircle2,
 } from 'lucide-react';
+
+interface ContactMessageRecord {
+  id: string;
+  senderName: string;
+  senderEmail: string;
+  message: string;
+  appLanguage: 'so' | 'en';
+  isRead: boolean;
+  createdAtMs: number;
+}
 
 interface VisitorSessionRecord {
   id: string;
@@ -101,7 +114,9 @@ export const OwnerAnalyticsModal: React.FC<Props> = ({
   tools,
 }) => {
   const isSo = language === 'so';
+  const [activeTab, setActiveTab] = useState<'analytics' | 'inbox'>('analytics');
   const [sessions, setSessions] = useState<VisitorSessionRecord[]>([]);
+  const [messages, setMessages] = useState<ContactMessageRecord[]>([]);
   const [totalAllTime, setTotalAllTime] = useState<number | null>(null);
   const [totalToday, setTotalToday] = useState<number | null>(null);
   const [loadingCounts, setLoadingCounts] = useState(false);
@@ -207,7 +222,38 @@ export const OwnerAnalyticsModal: React.FC<Props> = ({
       }
     );
 
-    return () => unsubscribe();
+    const msgPath = 'contact_messages';
+    const msgQuery = query(
+      collection(db, msgPath),
+      orderBy('createdAt', 'desc'),
+      limit(100)
+    );
+    const unsubMessages = onSnapshot(
+      msgQuery,
+      (snapshot) => {
+        const list: ContactMessageRecord[] = snapshot.docs.map((d) => {
+          const data = d.data();
+          return {
+            id: d.id,
+            senderName: String(data.senderName || 'Visitor'),
+            senderEmail: String(data.senderEmail || ''),
+            message: String(data.message || ''),
+            appLanguage: (data.appLanguage as 'so' | 'en') || 'so',
+            isRead: Boolean(data.isRead),
+            createdAtMs: toMillis(data.createdAt),
+          };
+        });
+        setMessages(list);
+      },
+      (error) => {
+        console.error('Contact messages stream error:', error);
+      }
+    );
+
+    return () => {
+      unsubscribe();
+      unsubMessages();
+    };
   }, [isOpen, authReady, isOwner, fetchAggregateCounts, isSo]);
 
   // Keyboard Escape handler
@@ -268,6 +314,31 @@ export const OwnerAnalyticsModal: React.FC<Props> = ({
       handleFirestoreError(error, OperationType.DELETE, path);
     }
   };
+
+  const handleMarkMessageRead = async (msg: ContactMessageRecord) => {
+    const path = `contact_messages/${msg.id}`;
+    try {
+      await updateDoc(doc(db, 'contact_messages', msg.id), {
+        isRead: !msg.isRead,
+      });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, path);
+    }
+  };
+
+  const handleDeleteMessage = async (messageId: string) => {
+    const path = `contact_messages/${messageId}`;
+    try {
+      await deleteDoc(doc(db, 'contact_messages', messageId));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  };
+
+  const unreadMessagesCount = useMemo(
+    () => messages.filter((m) => !m.isRead).length,
+    [messages]
+  );
 
   // Compute breakdown metrics from live sessions
   const metrics = useMemo(() => {
@@ -535,6 +606,130 @@ export const OwnerAnalyticsModal: React.FC<Props> = ({
           ) : (
             /* Verified Owner Live Dashboard */
             <div className="space-y-5">
+              {/* Top Section Switcher: Live Visitors vs Private Inbox */}
+              <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+                <button
+                  onClick={() => setActiveTab('analytics')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+                    activeTab === 'analytics'
+                      ? 'bg-[#0A2342] text-white'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  <Activity className="w-3.5 h-3.5" />
+                  <span>{isSo ? 'Booqdayaasha (Live)' : 'Live Visitors'}</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab('inbox')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+                    activeTab === 'inbox'
+                      ? 'bg-[#0A2342] text-white'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>{isSo ? 'Fariimaha Dadka (Inbox)' : 'Contact Messages'}</span>
+                  {unreadMessagesCount > 0 && (
+                    <span className="px-1.5 py-0.5 text-[10px] font-bold bg-[#1E88E5] text-white rounded-full">
+                      {unreadMessagesCount}
+                    </span>
+                  )}
+                </button>
+              </div>
+
+              {activeTab === 'inbox' ? (
+                <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                  <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A2342]">
+                        {isSo ? 'Fariimaha Nala Soo Xiriir (Qarsoodi)' : 'Private Contact Inbox'}
+                      </h4>
+                      <p className="text-[11px] text-slate-500">
+                        {isSo
+                          ? 'Fariimaha ay dadku ka soo diraan qaybta Nala Soo Xiriir'
+                          : 'Messages submitted via the Contact & Feedback modal'}
+                      </p>
+                    </div>
+                    <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                      {messages.length} {isSo ? 'fariin' : 'total'}
+                    </span>
+                  </div>
+
+                  {messages.length === 0 ? (
+                    <div className="py-12 text-center text-xs text-slate-400">
+                      {isSo
+                        ? 'Weli wax fariin ah lama soo dirin.'
+                        : 'No contact messages received yet.'}
+                    </div>
+                  ) : (
+                    <div className="divide-y divide-slate-100">
+                      {messages.map((msg) => (
+                        <div
+                          key={msg.id}
+                          className={`p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3 ${
+                            msg.isRead ? 'bg-white' : 'bg-[#E3F2FD]/35'
+                          }`}
+                        >
+                          <div className="space-y-1 min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              {!msg.isRead && (
+                                <span className="w-2 h-2 rounded-full bg-[#1E88E5] shrink-0" />
+                              )}
+                              <span className="text-xs font-bold text-[#0A2342]">
+                                {msg.senderName}
+                              </span>
+                              {msg.senderEmail && (
+                                <span className="text-[11px] text-[#1E88E5] font-medium">
+                                  ({msg.senderEmail})
+                                </span>
+                              )}
+                              <span className="text-[10px] text-slate-400 uppercase font-mono">
+                                {msg.appLanguage} •{' '}
+                                {new Date(msg.createdAtMs).toLocaleString([], {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                })}
+                              </span>
+                            </div>
+                            <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-wrap break-words">
+                              {msg.message}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              onClick={() => void handleMarkMessageRead(msg)}
+                              className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-[#0A2342] bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+                              title={msg.isRead ? (isSo ? 'Calaamadee cusub' : 'Mark unread') : (isSo ? 'La akhriyay' : 'Mark read')}
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              <span>
+                                {msg.isRead
+                                  ? isSo
+                                    ? 'Dib u fur'
+                                    : 'Unread'
+                                  : isSo
+                                  ? 'La akhriyay'
+                                  : 'Mark read'}
+                              </span>
+                            </button>
+                            <button
+                              onClick={() => void handleDeleteMessage(msg.id)}
+                              className="p-1.5 text-slate-400 hover:text-rose-600 rounded transition-colors"
+                              title={isSo ? 'Tirtir' : 'Delete'}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <>
               {streamError && (
                 <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded">
                   {streamError}
@@ -1027,6 +1222,8 @@ export const OwnerAnalyticsModal: React.FC<Props> = ({
                   </table>
                 </div>
               </div>
+                </>
+              )}
             </div>
           )}
         </div>

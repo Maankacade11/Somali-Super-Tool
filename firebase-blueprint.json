@@ -144,6 +144,47 @@
         }
       },
       "required": ["email", "role", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "Private feedback or contact inquiry submitted via the Contact Us modal.",
+      "type": "object",
+      "properties": {
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "senderEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "appLanguage": {
+          "type": "string",
+          "enum": ["so", "en"]
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderName",
+        "senderEmail",
+        "message",
+        "appLanguage",
+        "isRead",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -154,6 +195,10 @@
     "/admins/{uid}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Authorized admin role mapping readable only by the matching user or owner."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form messages submitted by visitors. Public create only; Owner-only read/list/update/delete."
     }
   }
 }

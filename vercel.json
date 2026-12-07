@@ -82,7 +82,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|llms\\.txt|opensearch\\.xml|manifest\\.webmanifest|logo\\.svg|favicon\\.svg|og-image\\.svg|og-image\\.png|icon-192\\.png|icon-512\\.png|google13cf4ed7cca501f1\\.html).*)",
+      "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|llms\\.txt|opensearch\\.xml|manifest\\.webmanifest|logo\\.svg|favicon\\.svg|og-image\\.svg|og-image\\.png|icon-192\\.png|icon-512\\.png|google13cf4ed7cca501f1\\.html).*)",
       "destination": "/index.html"
     }
   ]

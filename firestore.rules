@@ -74,6 +74,21 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'senderName', 'senderEmail', 'message', 'appLanguage', 'isRead', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'senderName', 'senderEmail', 'message', 'appLanguage', 'isRead', 'createdAt'
+        ])
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 80
+        && data.senderEmail is string && data.senderEmail.size() <= 120
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 2000
+        && data.appLanguage in ['so', 'en']
+        && data.isRead is bool
+        && data.createdAt is timestamp;
+    }
+
     // --- Collections ---
     match /visitor_sessions/{sessionId} {
       allow get: if isAdmin() && isValidId(sessionId);
@@ -110,6 +125,24 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create, update: if isAdmin() && isValidId(uid) && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
       allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    match /contact_messages/{messageId} {
+      allow get: if isAdmin() && isValidId(messageId);
+      allow list: if isAdmin();
+
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().isRead == false
+        && incoming().createdAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+
+      allow delete: if isAdmin() && isValidId(messageId);
     }
   }
 }
